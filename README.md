@@ -15,8 +15,8 @@ keeps its records as plain files in a folder. The job hub reads that folder and 
 - **Rules**: the rules Claude follows, plus controls you set: pause or speed up, minimum per day,
   sources on or off, companies to never apply to or to go after first, and free-form notes for Claude.
 
-It is one Node file and one HTML file. No npm install, no build step, no accounts, no network calls
-except Google Fonts. Data stays on your machine.
+Plain Node with the built-in SQLite module and browser-native ES modules: no runtime dependencies,
+no build step, no accounts, and no network calls except Google Fonts. Your data stays on your machine.
 
 ## Quick start
 
@@ -29,10 +29,10 @@ docker compose up -d --build
 open http://localhost:4300        # shows the fake data in ./example
 ```
 
-Or with Node 24 or newer (it uses the built-in `node:sqlite`):
+Or with Node 22.13 or newer (it uses the built-in `node:sqlite`):
 
 ```sh
-node server.js                    # http://127.0.0.1:4300, reads ./example
+npm start                         # http://127.0.0.1:4300, reads ./example
 ```
 
 ## Use your own data
@@ -43,7 +43,7 @@ Keep your data in its own folder, outside this repo, so it can never be committe
 cp -r example ../my-job-search
 cp .env.example .env              # JOB_SEARCH_DIR=../my-job-search
 docker compose up -d --build
-# or: JOB_SEARCH_DIR=../my-job-search node server.js
+# or: JOB_SEARCH_DIR=../my-job-search npm start
 ```
 
 Then clear out the example rows and fill in your own. The files:
@@ -103,6 +103,56 @@ save('applications.csv', rows, fields)"
 It backs the file up first, writes atomically, refuses to drop rows unless told to, and refuses if
 another session changed the file since it was loaded. The hub also snapshots your records every hour
 into `backups/hub/` and shows a warning on Today if a file ever gets smaller.
+
+## Development
+
+```sh
+npm install        # dev tooling only (Prettier)
+npm run dev        # restart on changes
+npm test           # node:test, against a temp copy of ./example
+npm run format     # Prettier
+```
+
+```
+src/
+  server.js        entry point: reads config, listens, schedules snapshots
+  app.js           HTTP routes and static file serving
+  config.js        environment variables
+  files.js         JSON and CSV helpers
+  db.js            SQLite schema (quiz answers, controls history)
+  quiz.js          quiz tracks, answers, stats, "ask for more" requests
+  controls.js      controls.json validation
+  events.js        events.json
+  resumes.js       resume PDFs and usage counts
+  snapshots.js     hourly backups and the shrink alert
+public/
+  index.html       app shell
+  css/app.css
+  js/main.js       hash router and event delegation
+  js/state.js      shared client state and loaders
+  js/lib/          DOM, API, date and application helpers
+  js/views/        one module per page
+test/              API and parser tests
+tools/safe_csv.py  safe CSV writer for scripts and Claude
+example/           sample data folder
+```
+
+### API
+
+| Method and path | What it does |
+| --- | --- |
+| `GET /api/tracks` | Quiz tracks |
+| `GET /api/quiz?track=dev` | Days and saved answers for one track |
+| `POST /api/quiz/answer` | `{track, date, q, pick}` |
+| `GET /api/quiz/stats` | Accuracy by area |
+| `POST /api/quiz/more` | `{track}`: adds a request to `quiz/requests.json` |
+| `GET /api/applications` | `applications.csv` and `outreach.csv` as JSON |
+| `GET`, `POST`, `DELETE /api/events` | List, add (`{date, title, ...}`), remove (`?id=`) |
+| `GET`, `POST /api/controls` | Read or update `controls.json` |
+| `GET /api/rules`, `/api/insights`, `/api/resumes` | Page content from the data folder |
+| `GET /api/safety`, `POST /api/safety/clear` | Snapshot alert status |
+| `GET /resume?path=` | A resume PDF |
+| `GET /export/hub.db` | Consistent copy of the database |
 
 ## Security
 

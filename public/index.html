@@ -1,556 +1,73 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#f6f6f4,#0e0f11);
-  --surface:light-dark(#ffffff,#16181b);
-  --sunken:light-dark(#f1f1ee,#1d2024);
-  --ink:light-dark(#17181a,#ececee);
-  --muted:light-dark(#6b6e76,#9a9da6);
-  --faint:light-dark(#9a9ca3,#6e717a);
-  --line:light-dark(#e6e6e2,#272a2f);
-  --accent:light-dark(#2b59e8,#7c9bff);
-  --accent-soft:light-dark(#eaf0ff,#1c2440);
-  --good:light-dark(#16794c,#4cc98a);
-  --good-soft:light-dark(#e7f5ee,#15281f);
-  --bad:light-dark(#c2361f,#ff8670);
-  --bad-soft:light-dark(#fcebe7,#331914);
-  --warn:light-dark(#a15c00,#f0b14a);
-  --warn-soft:light-dark(#fdf3e2,#2e2210);
-  --r:12px;
-  --shadow:0 1px 2px rgb(0 0 0 / .04),0 1px 1px rgb(0 0 0 / .02);
-}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-button{font:inherit;color:inherit}
-code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
-.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--surface);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
-.brand{font-weight:700;font-size:17px;letter-spacing:-.01em;padding:4px 10px 18px;display:flex;align-items:center;gap:10px}
-.brand i{width:26px;height:26px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
-.brand i svg{width:15px;height:15px;stroke:var(--surface)}
-.navlink{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:500}
-.navlink svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.navlink:hover{background:var(--sunken);color:var(--ink)}
-.navlink[aria-current=page]{background:var(--sunken);color:var(--ink);font-weight:600}
-.navlink .badge{margin-left:auto;font-style:normal}
-.side .foot{margin-top:auto;padding:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.main{padding:32px clamp(16px,4vw,48px) 64px;max-width:1180px;width:100%}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
-.head h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:700}
-.head p{margin:4px 0 0;color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 0}
-.card-h h2{font-size:15px;font-weight:600;margin:0}
-.card-b{padding:16px 20px 20px}
-.grid{display:grid;gap:16px}
-.pdfprev{width:100%;height:420px;border:1px solid var(--line,#ddd);border-radius:8px;background:#fff}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.muted{color:var(--muted)}.faint{color:var(--faint)}.small{font-size:13px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px;white-space:nowrap}
-.btn:hover{background:var(--sunken)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.btn.primary:hover{opacity:.9}
-.btn.ghost{border-color:transparent;background:none}
-.btn:disabled{opacity:.4;cursor:default}
-.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunken);color:var(--muted);white-space:nowrap}
-.badge.good{background:var(--good-soft);color:var(--good)}.badge.bad{background:var(--bad-soft);color:var(--bad)}.badge.warn{background:var(--warn-soft);color:var(--warn)}.badge.accent{background:var(--accent-soft);color:var(--accent)}
-.seg{display:inline-flex;background:var(--sunken);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{border:none;background:none;padding:6px 12px;border-radius:8px;font-weight:500;font-size:14px;color:var(--muted);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:15px}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-textarea{width:100%;resize:vertical;line-height:1.55}
-.stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--muted)}
-.progress{height:6px;border-radius:3px;background:var(--sunken);overflow:hidden}
-.progress i{display:block;height:100%;background:var(--ink);border-radius:3px}
-.progress.good i{background:var(--good)}
-.list{list-style:none;margin:0;padding:0}
-.list>li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-.list>li:first-child{border-top:none}
-.empty{color:var(--muted);padding:8px 0}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:none}
-.num{text-align:right;font-variant-numeric:tabular-nums}
-.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.next{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px;border-radius:var(--r);background:var(--ink);color:var(--surface)}
-.next small{display:block;opacity:.65;font-size:13px;font-weight:500;margin-bottom:2px}
-.next b{font-size:18px;font-weight:600;letter-spacing:-.01em}
-.next .btn{background:var(--surface);color:var(--ink);border-color:var(--surface)}
-.track{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.track:first-child{border-top:none}
-.track a{color:var(--ink);font-weight:500}
-.track .progress{grid-column:1/-1}
-.when{width:56px;flex:none;text-align:center;border:1px solid var(--line);border-radius:10px;padding:4px 0;line-height:1.15}
-.when b{display:block;font-size:18px}.when span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase}
-.when.today{border-color:var(--accent);color:var(--accent)}.when.today span{color:var(--accent)}
-.bars{display:flex;align-items:flex-end;gap:3px;height:56px}
-.bars i{flex:1;background:var(--ink);opacity:.85;border-radius:2px 2px 0 0;min-height:2px}
-.bars i.zero{background:var(--line);opacity:1}
-.addev{display:none;gap:8px;flex-wrap:wrap;margin-top:12px}
-.addev.open{display:flex}.addev input{flex:1 1 120px}
-.qlayout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
-.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted)}
-.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
-.chip .d{margin-left:6px;font-weight:600}
-.chip .d.done{color:var(--good)}
-.steps{display:flex;gap:6px;margin-bottom:18px}
-.steps button{flex:1;height:6px;border:none;border-radius:3px;background:var(--sunken);cursor:pointer;padding:0}
-.steps button.cur{outline:2px solid var(--ink);outline-offset:2px}
-.steps button.ok{background:var(--good)}.steps button.bad{background:var(--bad)}
-.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}
-.qtext{font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.01em;margin:0 0 16px}
-pre{background:var(--sunken);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:0 0 16px}
-.opts{display:grid;gap:8px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--ink)}
-.opt:disabled{cursor:default}
-.opt .k{flex:none;width:24px;height:24px;border-radius:6px;background:var(--sunken);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
-.opt .t{flex:1}
-.opt .tag{font-size:12px;font-weight:600;margin-left:8px}
-.opt.ok{border-color:var(--good);background:var(--good-soft)}.opt.ok .k{background:var(--good);color:#fff}.opt.ok .tag{color:var(--good)}
-.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .k{background:var(--bad);color:#fff}
-.opt.trap .tag{color:var(--bad)}
-.explain{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-.explain h3{font-size:15px;margin:0 0 6px}
-.explain .notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.explain .notes li{display:flex;gap:10px;font-size:14px;color:var(--muted)}
-.explain .notes li b{color:var(--ink);flex:none;width:18px}
-.explain .notes li.right{color:var(--ink)}
-.qfoot{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
-.lesson{margin-bottom:16px}
-.lesson summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;font-weight:600}
-.lesson summary::-webkit-details-marker{display:none}
-.lesson summary::after{content:"Show";font-size:13px;color:var(--accent);font-weight:500}
-.lesson[open] summary::after{content:"Hide"}
-.lesson .body{padding:0 20px 20px;white-space:pre-wrap}
-.datebar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.datebar select{min-width:220px;font-weight:600}
-.scorebar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.scorebox{background:var(--sunken);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;min-width:84px}
-.scorebox b{font-size:18px;font-weight:700}.scorebox b small{font-size:12px;font-weight:500;color:var(--muted)}
-.scorebox span{font-size:12px;color:var(--muted)}
-.datebar .btn{font-size:18px;padding:4px 12px}
-.lessons{margin-bottom:16px;padding:4px 0}
-.lesson-mini{border-top:1px solid var(--line)}.lesson-mini:first-child{border-top:none}
-.lesson-mini summary{cursor:pointer;padding:12px 20px;font-weight:600;display:flex;gap:10px;align-items:center}
-.lesson-mini .body{padding:0 20px 16px;white-space:pre-wrap}
-.learn{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
-.donebox{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--sunken);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.acc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;padding:7px 0}
-.acc .progress{grid-column:1/-1}
-.playout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
-.plist{max-height:calc(100vh - 180px);overflow:auto;position:sticky;top:16px}
-.pitem{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:none;background:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-size:14px}
-.pitem:hover{background:var(--sunken)}
-.pitem[aria-current=true]{background:var(--sunken);font-weight:600}
-.score{font-weight:700;font-variant-numeric:tabular-nums}
-.score.lo{color:var(--bad)}.score.mid{color:var(--warn)}.score.hi{color:var(--good)}
-.rubric{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
-details.fold>summary{cursor:pointer;font-weight:500;font-size:14px;color:var(--accent);margin:12px 0}
-.editor{min-height:260px}
-.editor.code{font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
-.sub{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
-.attempt{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
-.answer{white-space:pre-wrap;background:var(--sunken);border-radius:10px;padding:12px 14px;font-size:14px}
-.grade{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.grade h3{margin:0 0 8px;font-size:15px;display:flex;gap:10px;align-items:baseline}
-.grade ul{margin:4px 0 10px;padding-left:18px;font-size:14px}
-.chart{display:flex;align-items:flex-end;gap:4px;height:160px;margin-top:8px}
-.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
-.chart i{display:block;width:100%;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px}
-.chart i.zero{background:var(--line)}
-.chart span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.chart em{font-style:normal;font-size:11px;color:var(--faint);white-space:nowrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filters input{flex:1 1 220px}
-.hbar{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
-.field{margin-bottom:18px}
-.field>label,.field>.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.field .hint{font-size:13px;color:var(--muted);margin-top:6px}
-.rules{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14px;line-height:1.5}
-.rules li::marker{color:var(--muted)}
-.check{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}
-.check input{width:18px;height:18px;accent-color:var(--ink)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.tagx{display:inline-flex;align-items:center;gap:4px;background:var(--sunken);border-radius:999px;padding:3px 4px 3px 11px;font-size:13px}
-.tagx button{border:none;background:none;cursor:pointer;color:var(--muted);width:20px;height:20px;border-radius:50%}
-.tagx button:hover{background:var(--line)}
-.inline{display:flex;gap:8px}.inline input{flex:1}
-.savebar{position:sticky;bottom:0;margin-top:16px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.toast{color:var(--good);font-weight:600;font-size:14px}
-.mode-pause{color:var(--bad)}
-@media(max-width:980px){.qlayout{grid-template-columns:1fr}}
-@media(max-width:820px){
-  .app{grid-template-columns:1fr}
-  .side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:8px 10px;border-right:none;border-bottom:1px solid var(--line);overflow-x:auto;gap:2px}
-  .brand{padding:0 8px 0 4px}.brand span,.side .foot{display:none}
-  .navlink{padding:7px 10px;white-space:nowrap}.navlink .badge{display:none}
-  .main{padding-top:20px}
-  .g2,.playout{grid-template-columns:1fr}
-  .plist{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px}
-  .pitem{white-space:nowrap;width:auto}
-}
-@media(max-width:560px){.navlink span{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.hbar{grid-template-columns:96px minmax(0,1fr) 40px}.hide-sm{display:none}.head h1{font-size:24px}}
-</style>
-</head>
-<body>
-<div class="app">
-  <nav class="side" aria-label="Main">
-    <div class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></i><span>Job hub</span></div>
-    <a class="navlink" href="#today" data-tab="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></a>
-    <a class="navlink" href="#quizzes" data-tab="quizzes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg><span>Quizzes</span><em class="badge" id="nb-quizzes" hidden></em></a>
-    <a class="navlink" href="#applications" data-tab="applications"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Applications</span></a>
-    <a class="navlink" href="#insights" data-tab="insights"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Insights</span></a>
-    <a class="navlink" href="#resumes" data-tab="resumes"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Resumes</span></a>
-    <a class="navlink" href="#controls" data-tab="controls"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Rules</span></a>
-    <div class="foot" id="sidefoot"></div>
-  </nav>
-  <main class="main" id="view"><p class="muted">Loading…</p></main>
-</div>
-<script>
-{
-const L='ABCD';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const api=(p,b)=>fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const D=s=>new Date(s+'T12:00:00');
-const fmtDay=d=>d==='bank'?'Extra practice':D(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
-const NOT_SENT=['skipped','closed','unknown',''];
-const isSent=a=>!NOT_SENT.includes(a.status);
-const ACTIVE=['interview','screening','assessment','recruiter_outreach'];
-const weekStart=d=>{const x=D(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return localDate(x)};
-const scoreCls=s=>s>=4?'hi':s>=3?'mid':'lo';
-const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const TRACKS=[['dev','Dev quiz'],['python','Python'],['certs','Certs & AI'],['dsa','DSA & CS']];
-const KINDS=[['behavioral','Behavioral'],['design','System design'],['coding','Coding']];
-const stageLabel=s=>({recruiter_outreach:'Recruiter',interview:'Interview',screening:'Screening',assessment:'Assessment',applied:'Applied',rejected:'Rejected',skipped:'Skipped',closed:'Closed'}[s]||s);
-
-const S={quiz:{},date:null,dates:[],qi:null,stats:[],
-  practice:{prompts:[],responses:[],grades:{}},kind:store.get('hubKind','behavioral'),cur:{},drafts:store.get('hubDrafts',{}),
-  apps:[],events:[],controls:null,q:'',status:'',period:'daily',seen:store.get('hubSeenGrades',[])};
-const key=(d,q)=>d+'#'+q;
-async function loadTrack(t){const r=await api('/api/quiz?track='+t);const picks={};r.answers.forEach(a=>picks[key(a.quiz_date,a.q)]=a.pick);S.quiz[t]={days:r.days,picks};return S.quiz[t]}
-const loadAllTracks=()=>Promise.all(TRACKS.map(([t])=>loadTrack(t)));
-async function loadPractice(){S.practice=await api('/api/practice')}
-async function loadApps(){S.apps=(await api('/api/apps')).apps}
-async function loadControls(){S.controls=(await api('/api/controls')).controls;renderSideFoot()}
-const leftIn=(t,day)=>day.questions.filter((q,j)=>!q.hidden&&S.quiz[t].picks[key(day.date,j)]==null).length;
-const latest=id=>S.practice.responses.find(r=>r.prompt_id===id);
-
-function renderSideFoot(){const c=S.controls;if(c)$('#sidefoot').innerHTML=`Job search: <b class="${c.mode==='pause'?'mode-pause':''}">${esc(c.mode)}</b><br>${c.daily_target}+ a weekday`}
-function badges(){
-  const set=(id,n)=>{const el=$(id);el.hidden=!n;el.textContent=n};
-  let q=0;TRACKS.forEach(([t])=>{const tr=S.quiz[t];if(!tr)return;const last=tr.days.filter(d=>d.date!=='bank').at(-1);if(last)q+=leftIn(t,last)});
-  set('#nb-quizzes',q);
-  0&&set('#nb-practice',S.practice.responses.filter(r=>S.practice.grades[r.id]&&!S.seen.includes(r.id)).length);
-}
-
-/* Today */
-async function viewToday(){
-  await Promise.all([loadAllTracks(),loadPractice(),loadApps(),api('/api/events').then(e=>S.events=e),loadControls(),api('/api/safety').then(x=>S.safety=x).catch(()=>S.safety=null)]);
-  const today=localDate();
-  const sent=S.apps.filter(isSent),dated=sent.filter(a=>isDate(a.applied_at));
-  const n={today:dated.filter(a=>a.applied_at===today).length,week:dated.filter(a=>a.applied_at>=weekStart(today)&&a.applied_at<=today).length,month:dated.filter(a=>a.applied_at.slice(0,7)===today.slice(0,7)).length,all:sent.length};
-  const days14=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=localDate(d);return dated.filter(a=>a.applied_at===k).length});
-  const m14=Math.max(1,...days14);
-  const upcoming=S.events.filter(e=>e.date>=today).slice(0,6);
-  const active=S.apps.filter(a=>ACTIVE.includes(a.status)).sort((a,b)=>(isDate(b.applied_at)?b.applied_at:'').localeCompare(isDate(a.applied_at)?a.applied_at:''));
-  const tracks=TRACKS.map(([t,label])=>{const day=S.quiz[t].days.filter(d=>d.date!=='bank').at(-1);if(!day)return null;const total=day.questions.filter(q=>!q.hidden).length,left=leftIn(t,day);return{t,label,day,total,done:total-left,left}}).filter(Boolean);
-  const P=S.practice,open=k=>P.prompts.filter(p=>p.kind===k&&!latest(p.id));
-  const waiting=P.responses.filter(r=>!P.grades[r.id]).length,fresh=P.responses.filter(r=>P.grades[r.id]&&!S.seen.includes(r.id));
-  const call=upcoming.find(e=>e.date===today),unfinished=tracks.find(x=>x.left);
-  let next;
-  if(call)next={small:'Today'+(call.time?' at '+call.time:''),title:`${call.title}${call.company?' · '+call.company:''}`,btn:'Today\'s quiz',href:'#quizzes',act:''};
-  else if(unfinished)next={small:'Up next',title:`${unfinished.label}: ${unfinished.left} question${unfinished.left>1?'s':''} left`,btn:'Start',href:'#quizzes',act:`data-track="${unfinished.t}"`};
-  else next={small:'All caught up',title:'Nothing left for today.',btn:'Extra practice',href:'#quizzes',act:''};
-  const target=S.controls?.daily_target??10;
-  $('#view').innerHTML=`
-  <div class="head"><div><h1>Today</h1><p>${esc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}</p></div></div>
-  ${S.safety?.alert?`<section class="card" style="margin-bottom:16px;border-color:var(--bad,#c0392b)"><div class="card-b"><b style="color:var(--bad,#c0392b)">Records got smaller since the last good snapshot</b><p class="muted" style="margin:6px 0">${esc(S.safety.alert.drops.join(', '))}. Nothing was lost: every hourly copy is kept in backups/hub until this is cleared, and the last good one is ${esc(S.safety.alert.last_good)}. Ask Claude to check it. If the drop was on purpose (like merging duplicates), clear this.</p><button class="btn" type="button" id="clear-alert">The change was intended, clear it</button></div></section>`:''}
-  <div class="next" style="margin-bottom:16px"><div><small>${esc(next.small)}</small><b>${esc(next.title)}</b></div><a class="btn" href="${next.href}" ${next.act}>${esc(next.btn)}</a></div>
-  <div class="grid g2" style="margin-bottom:16px">
-    <section class="card"><div class="card-h"><h2>Daily practice</h2><a class="small" href="#quizzes">All quizzes</a></div><div class="card-b">
-      ${tracks.map(x=>`<div class="track"><a href="#quizzes" data-track="${x.t}">${esc(x.label)}${x.day.title?`<span class="faint small"> · ${esc(x.day.title.replace(/^.*?part \d+:\s*/i,''))}</span>`:''}</a><span class="small" style="${x.left?'color:var(--muted)':'color:var(--good);font-weight:600'}">${x.left?`${x.done} of ${x.total}`:'Done'}</span><div class="progress ${x.left?'':'good'}"><i style="width:${Math.round(100*x.done/x.total)}%"></i></div></div>`).join('')}
-    </div></section>
-    <section class="card"><div class="card-h"><h2>Schedule</h2><button class="btn ghost" id="toggleadd">+ Add</button></div><div class="card-b">
-      <ul class="list">${upcoming.map(e=>`<li><div class="when ${e.date===today?'today':''}"><span>${D(e.date).toLocaleDateString(undefined,{weekday:'short'})}</span><b>${D(e.date).getDate()}</b></div><div style="flex:1"><div style="font-weight:600">${esc(e.title)}</div><div class="small muted">${[e.time,e.company].filter(Boolean).map(esc).join(' · ')}</div></div><button class="btn ghost" data-delev="${esc(e.id)}" aria-label="Remove ${esc(e.title)}" title="Remove">×</button></li>`).join('')||'<li class="empty">Nothing scheduled.</li>'}</ul>
-      <form class="addev" id="evf"><input name="date" type="date" required value="${today}"><input name="time" placeholder="Time"><input name="title" placeholder="What" required><input name="company" placeholder="Company"><button class="btn primary">Add</button></form>
-    </div></section>
-  </div>
-  <section class="card" style="margin-bottom:16px"><div class="card-h"><h2>Applications sent</h2><a class="small" href="#applications">Details</a></div><div class="card-b">
-    <div class="grid g4" style="align-items:end">
-      <div class="stat"><b>${n.today}</b><span>Today · goal ${target}+</span></div>
-      <div class="stat"><b>${n.week}</b><span>This week</span></div>
-      <div class="stat"><b>${n.month}</b><span>This month</span></div>
-      <div class="stat"><b>${n.all}</b><span>All time</span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job hub</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22/%3E%3Cpath d=%22M6 12l4 4 8-8%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.4%22/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <nav class="side" aria-label="Main">
+        <div class="brand">
+          <i
+            ><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round">
+              <path d="M5 12l4 4 10-10" /></svg
+          ></i>
+          <span>Job hub</span>
+        </div>
+        <a class="navlink" href="#today" data-tab="today">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" /></svg>
+          <span>Today</span>
+        </a>
+        <a class="navlink" href="#quizzes" data-tab="quizzes">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01" />
+          </svg>
+          <span>Quizzes</span>
+          <em class="badge" id="nav-quiz-badge" hidden></em>
+        </a>
+        <a class="navlink" href="#applications" data-tab="applications">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+          </svg>
+          <span>Applications</span>
+        </a>
+        <a class="navlink" href="#insights" data-tab="insights">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+          <span>Insights</span>
+        </a>
+        <a class="navlink" href="#resumes" data-tab="resumes">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5M9 13h6M9 17h6" />
+          </svg>
+          <span>Resumes</span>
+        </a>
+        <a class="navlink" href="#rules" data-tab="rules">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" />
+            <circle cx="16" cy="6" r="2" />
+            <circle cx="10" cy="12" r="2" />
+            <circle cx="18" cy="18" r="2" />
+          </svg>
+          <span>Rules</span>
+        </a>
+        <div class="foot" id="sidefoot"></div>
+      </nav>
+      <main class="main" id="view"><p class="muted">Loading…</p></main>
     </div>
-    <div class="bars" style="margin-top:16px" title="Last 14 days">${days14.map(v=>`<i class="${v?'':'zero'}" style="height:${Math.round(100*v/m14)}%" title="${v}"></i>`).join('')}</div>
-    <div class="small faint" style="display:flex;justify-content:space-between;margin-top:4px"><span>2 weeks ago</span><span>Today</span></div>
-  </div></section>
-  <section class="card"><div class="card-h"><h2>Active conversations</h2><span class="badge">${active.length}</span></div><div class="card-b" style="padding-top:8px"><div class="scroll"><table>
-    <thead><tr><th>Company</th><th>Stage</th><th class="hide-sm">Latest</th></tr></thead><tbody>
-    ${active.map(a=>`<tr><td><div style="font-weight:600">${esc(a.company)}</div><div class="small muted">${esc(a.role)}</div></td><td><span class="badge ${a.status==='recruiter_outreach'?'':'accent'}">${esc(stageLabel(a.status))}</span></td><td class="hide-sm small muted"><span class="clip">${esc((a.notes||'').split('|').pop().trim())}</span></td></tr>`).join('')||'<tr><td colspan="3" class="empty">Nothing active.</td></tr>'}
-    </tbody></table></div></div></section>`;
-  $('#toggleadd').onclick=()=>$('#evf').classList.toggle('open');
-  $('#evf').onsubmit=async e=>{e.preventDefault();S.events=await api('/api/events',Object.fromEntries(new FormData(e.target)));viewToday()};
-  badges();
-}
-
-/* Quizzes: one mixed set per day, built from all tracks. Storage stays per track on the server. */
-const DOCS={React:'https://react.dev/reference/react',Next:'https://nextjs.org/docs/app',TypeScript:'https://www.typescriptlang.org/docs/handbook/intro.html',JS:'https://developer.mozilla.org/en-US/docs/Web/JavaScript',Node:'https://nodejs.org/en/learn',Express:'https://expressjs.com/en/guide/using-middleware.html',SQL:'https://www.postgresql.org/docs/current/',AWS:'https://docs.aws.amazon.com/',Terraform:'https://developer.hashicorp.com/terraform/docs',Docker:'https://docs.docker.com/',GitHub:'https://docs.github.com/en/actions',Python:'https://docs.python.org/3/tutorial/',DSA:'https://www.bigocheatsheet.com/',Data:'https://docs.aws.amazon.com/athena/latest/ug/what-is.html',ML:'https://developers.google.com/machine-learning/crash-course',AI:'https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html'};
-function docFor(area){const a=area||'';const m=[['Next','Next'],['React','React'],['TypeScript','TypeScript'],['Express','Express'],['Node','Node'],['Backend','Node'],['SQL','SQL'],['Terraform','Terraform'],['Docker','Docker'],['GitHub','GitHub'],['DevOps','Docker'],['Monitoring','Docker'],['Python','Python'],['DSA','DSA'],['Data eng','Data'],['Machine','ML'],['AI Prac','AI'],['AWS','AWS'],['Infra','AWS'],['Core JS','JS'],['JS','JS']].find(([k])=>a.includes(k));return m?[{title:`${m[1]==='JS'?'MDN JavaScript':m[1]} docs`,url:DOCS[m[1]]}]:[]}
-function buildDates(){
-  const s=new Set();TRACKS.forEach(([t])=>S.quiz[t].days.forEach(d=>s.add(d.date)));
-  const dated=[...s].filter(d=>d!=='bank').sort().reverse();
-  return s.has('bank')?[...dated,'bank']:dated;
-}
-function itemsFor(date){
-  const per=TRACKS.map(([t,label])=>{const day=S.quiz[t].days.find(d=>d.date===date);return day?day.questions.map((q,i)=>({t,label,date,i,q,day})).filter(x=>!x.q.hidden):[]});
-  const out=[];for(let r=0;per.some(p=>p.length>r);r++)per.forEach(p=>{if(p[r])out.push(p[r])});
-  return out;
-}
-const pickOf=it=>S.quiz[it.t].picks[key(it.date,it.i)];
-function setScore(date){let r=0,n=0;const it=itemsFor(date);it.forEach(x=>{const p=pickOf(x);if(p!=null){n++;if(p===x.q.answer)r++}});return[r,n,it.length]}
-async function viewQuizzes(){
-  await Promise.all([loadAllTracks(),loadPractice(),api('/api/quiz/stats').then(s=>S.stats=s)]);
-  S.dates=buildDates();
-  if(!S.date||!S.dates.includes(S.date)){S.date=S.dates.find(d=>d!=='bank')||S.dates[0];S.qi=null}
-  if(S.qi==null){const it=itemsFor(S.date),f=it.findIndex(x=>pickOf(x)==null);S.qi=f>0?f:0}
-  renderQuiz();
-}
-function renderQuiz(){
-  const head=`<div class="head"><div><h1>Quizzes</h1><p>A mixed daily set across everything you're training. Pick an answer to see why each option is right or wrong.</p></div></div>`;
-  if(!S.dates.length){$('#view').innerHTML=head+'<div class="card card-b empty">Nothing here yet. Ask Claude to write today's quiz into quiz/quizzes.json in your data folder.</div>';badges();return}
-  const items=itemsFor(S.date);S.qi=Math.min(S.qi,items.length-1);
-  const it=items[S.qi],q=it.q,p=pickOf(it),done=p!=null;
-  const [r,n,tot]=setScore(S.date),dayDone=n===tot;
-  const di=S.dates.indexOf(S.date),dated=S.dates.filter(d=>d!=='bank');
-  const opt=d=>`<option value="${esc(d)}" ${d===S.date?'selected':''}>${esc(fmtDay(d))}</option>`;
-  const picker=`<div class="datebar"><button class="btn ghost" id="older" ${S.date==='bank'||di>=dated.length-1?'disabled':''} aria-label="Older day">‹</button><select id="datesel" aria-label="Quiz day">${dated.map(opt).join('')}${S.dates.includes('bank')?`<option disabled>──────</option>${opt('bank')}`:''}</select><button class="btn ghost" id="newer" ${S.date==='bank'||di<=0?'disabled':''} aria-label="Newer day">›</button></div><div class="scorebar"><div class="scorebox"><b>${r}<small>/${tot}</small></b><span>correct</span></div><div class="scorebox"><b>${n}<small>/${tot}</small></b><span>answered</span></div>${n<tot?`<div class="scorebox"><b>${tot-n}</b><span>left</span></div>`:''}</div>`;
-  const steps=items.map((x,i)=>{const pp=pickOf(x);return`<button data-q="${i}" class="${i===S.qi?'cur':''} ${pp==null?'':pp===x.q.answer?'ok':'bad'}" aria-label="Question ${i+1}" title="${esc(x.q.area)}"></button>`}).join('');
-  const opts=q.options.map((o,i)=>{let c='',tag='';if(done){if(i===q.answer){c='ok';tag='Correct'}else if(i===p){c='bad';tag='Your pick'}if(i===q.trap&&i!==q.answer){c+=' trap';tag=i===p?'Your pick · the trap':'The trap'}}return`<button class="opt ${c}" data-o="${i}" ${done?'disabled':''}><span class="k">${L[i]}</span><span class="t">${esc(o)}${tag?`<span class="tag">${tag}</span>`:''}</span></button>`}).join('');
-  const links=q.learn||[];
-  const lessonLink=it.day.lesson?`<button class="btn ghost small" data-lesson="${it.t}" style="padding:0;min-height:0;color:var(--accent);font-weight:500">Review today's lesson</button>`:'';
-  const explain=done?`<div class="explain"><h3>${p===q.answer?'Correct.':`The answer is ${L[q.answer]}.`}</h3><div>${esc(q.why)}</div>${q.explain?`<p style="white-space:pre-wrap">${esc(q.explain)}</p>`:''}${q.option_notes?`<ul class="notes">${q.option_notes.map((nn,i)=>`<li class="${i===q.answer?'right':''}"><b>${L[i]}</b><span>${esc(nn)}</span></li>`).join('')}</ul>`:''}
-    ${links.length||lessonLink?`<div class="learn"><span class="small muted">Learn more</span>${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>`).join('')}${lessonLink}</div>`:''}</div>`:'';
-  const hasBank=S.dates.includes('bank');
-  const donebox=dayDone?`<div class="donebox"><b>${S.date==='bank'?'Extra practice finished':'Set finished'}: ${r} of ${tot}</b><span style="flex:1"></span>${hasBank&&S.date!=='bank'?'<button class="btn" id="gobank">More questions</button>':''}<button class="btn" id="askmore">Ask Claude for more</button><span class="small muted" id="moremsg" style="flex-basis:100%"></span></div>`:'';
-  const lessons=TRACKS.map(([t,label])=>{const d=S.quiz[t].days.find(x=>x.date===S.date&&x.lesson);return d?`<details class="lesson-mini" id="lesson-${t}"><summary><span class="badge">${esc(label)}</span> ${esc(d.title||'Lesson')}</summary><div class="body">${esc(d.lesson)}${d.lesson_code?`<pre style="margin-top:12px;white-space:pre"><code>${esc(d.lesson_code)}</code></pre>`:''}</div></details>`:''}).join('');
-  const acc=S.stats.length?`<aside class="card"><div class="card-h"><h2>Accuracy by area</h2></div><div class="card-b">${S.stats.map(s=>{const pct=Math.round(100*s.ok/s.n);return`<div class="acc"><span>${esc(s.area)}</span><span class="small muted">${s.ok}/${s.n}</span><div class="progress ${pct>=70?'good':''}"><i style="width:${pct}%"></i></div></div>`}).join('')}</div></aside>`:'<aside class="card card-b small muted">Your accuracy by area shows up here once you answer a few.</aside>';
-  const last=S.qi===items.length-1;
-  const newerDay=S.date==='bank'?null:(di>0?S.dates[di-1]:null),olderDay=S.date==='bank'?null:dated[di+1];
-  const dayBtn=newerDay?`<button class="btn primary" id="nextday" data-day="${esc(newerDay)}">Next day: ${esc(fmtDay(newerDay))} →</button>`:olderDay?`<button class="btn" id="nextday" data-day="${esc(olderDay)}">Previous day: ${esc(fmtDay(olderDay))} →</button>`:'<button class="btn primary" disabled>Next →</button>';
-  $('#view').innerHTML=`${head}<div class="qlayout"><div>${picker}${lessons?`<section class="card lessons">${lessons}</section>`:''}<section class="card card-b">
-    <div class="steps">${steps}</div>
-    <div class="qmeta"><span>Question ${S.qi+1} of ${items.length}</span><span>${esc(q.area)}</span></div>
-    <p class="qtext">${esc(q.prompt)}</p>${q.code?`<pre><code>${esc(q.code)}</code></pre>`:''}
-    <div class="opts">${opts}</div>${explain}${donebox}
-    <div class="qfoot"><button class="btn ghost" id="prev" ${S.qi===0?'disabled':''}>← Back</button>${last?dayBtn:'<button class="btn primary" id="next">Next →</button>'}</div>
-  </section></div>${acc}</div>`;
-  $('#datesel').onchange=e=>{S.date=e.target.value;S.qi=null;viewQuizzes()};
-  badges();
-}
-async function pick(o){
-  const it=itemsFor(S.date)[S.qi],tr=S.quiz[it.t],k=key(it.date,it.i);if(tr.picks[k]!=null)return;
-  tr.picks[k]=o;renderQuiz();
-  try{await api('/api/answer',{date:it.date,q:it.i,pick:o,track:it.t});S.stats=await api('/api/quiz/stats');renderQuiz()}catch(e){delete tr.picks[k];renderQuiz()}
-}
-
-/* Practice */
-async function viewPractice(){await Promise.all([loadPractice(),S.quiz.dev?null:loadAllTracks()]);renderPractice()}
-function renderPractice(){
-  const kind=S.kind,P=S.practice,list=P.prompts.filter(p=>p.kind===kind);
-  const seg=`<div class="seg" role="group" aria-label="Type">${KINDS.map(([k,l])=>`<button data-setkind="${k}" aria-pressed="${k===kind}">${l}</button>`).join('')}</div>`;
-  const head=`<div class="head"><div><h1>Practice</h1><p>Write an answer and Claude grades it each weekday morning and evening, or right away if you ask.</p></div>${seg}</div>`;
-  if(!list.length){$('#view').innerHTML=head+'<div class="card card-b empty">No prompts yet.</div>';badges();return}
-  const cur=list.find(p=>p.id===S.cur[kind])||list.find(p=>!latest(p.id))||list[0];S.cur[kind]=cur.id;
-  const items=list.map(p=>{const r=latest(p.id),g=r&&P.grades[r.id];return`<button class="pitem" data-p="${p.id}" aria-current="${p.id===cur.id}"><span>${esc(p.title)}</span>${g?`<span class="score ${scoreCls(g.score)}">${g.score}/5</span>`:r?'<span class="badge warn">Pending</span>':''}</button>`}).join('');
-  const mine=P.responses.filter(r=>r.prompt_id===cur.id);
-  mine.forEach(r=>{if(P.grades[r.id]&&!S.seen.includes(r.id))S.seen.push(r.id)});store.set('hubSeenGrades',S.seen);
-  const draft=S.drafts[cur.id]??(kind==='coding'?`${cur.starter||''}\n\n// Time:\n// Space:`:'');
-  const help=kind==='design'?`<details class="fold" ${mine.length?'':'open'}><summary>How to approach it</summary><p class="muted">${esc(cur.primer)}</p></details>`:`<p class="muted" style="margin:0 0 4px">${esc(cur.tips||'')}</p>`;
-  const wc=t=>t.trim().split(/\s+/).filter(Boolean).length;
-  const meta=t=>kind==='behavioral'?`${wc(t)} words · about ${Math.round(wc(t)/150*60)}s spoken`:kind==='design'?`${wc(t)} words`:`${t.split('\n').length} lines`;
-  $('#view').innerHTML=`${head}<div class="playout"><div class="card plist" style="padding:6px">${items}</div><section class="card card-b">
-    <h2 style="margin:0 0 8px;font-size:20px;letter-spacing:-.01em">${esc(cur.title)}</h2>
-    <p class="qtext" style="font-weight:500;font-size:16px">${esc(cur.prompt)}</p>${help}
-    <details class="fold"><summary>What a strong answer covers</summary><ul class="rubric">${cur.rubric.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
-    <textarea id="ans" class="editor ${kind==='coding'?'code':''}" spellcheck="${kind!=='coding'}" placeholder="${kind==='design'?'Requirements, API, data model, components, the hard parts, tradeoffs…':'Answer the way you would say it out loud.'}">${esc(draft)}</textarea>
-    <div class="sub"><button class="btn primary" id="submit">Submit for grading</button><span class="small muted" id="wc">${meta(draft)}</span><span class="small" id="smsg"></span></div>
-    ${mine.map((r,i)=>{const g=P.grades[r.id];return`<div class="attempt"><div class="small muted" style="margin-bottom:8px">Attempt ${mine.length-i} · ${esc(new Date(r.created_at.replace(' ','T')+'Z').toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</div>
-      <div class="answer ${kind==='coding'?'mono':''}">${esc(r.answer)}</div>
-      ${g?`<div class="grade"><h3><span class="score ${scoreCls(g.score)}">${g.score}/5</span><span>${esc(g.summary||'')}</span></h3>
-        ${g.strengths?.length?`<div class="small" style="font-weight:600">What worked</div><ul>${g.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-        ${g.fixes?.length?`<div class="small" style="font-weight:600">To improve</div><ul>${g.fixes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-        ${g.better?`<details class="fold"><summary>See a stronger version</summary><div class="answer ${kind==='coding'?'mono':''}">${esc(g.better)}</div></details>`:''}</div>`
-      :'<div class="grade small muted">Waiting on a grade.</div>'}</div>`}).join('')}
-  </section></div>`;
-  const ta=$('#ans');
-  if(kind==='coding')ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}});
-  ta.addEventListener('input',()=>{S.drafts[cur.id]=ta.value;store.set('hubDrafts',S.drafts);$('#wc').textContent=meta(ta.value)});
-  badges();
-}
-async function submitAnswer(){
-  const id=S.cur[S.kind],text=$('#ans').value;
-  if(!text.trim()){$('#smsg').textContent='Write something first.';return}
-  try{await api('/api/practice/answer',{prompt_id:id,answer:text});delete S.drafts[id];store.set('hubDrafts',S.drafts);await loadPractice();renderPractice()}
-  catch(e){$('#smsg').textContent='Couldn’t save. Your draft is kept in this browser.'}
-}
-
-/* Applications */
-async function viewInsights(){
-  const I=await fetch('insights.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  if(!I||!I.sections){$('#view').innerHTML=`<div class="head"><div><h1>Insights</h1><p>Patterns across your quizzes, applications and resumes, refreshed twice a week.</p></div></div><div class="card card-b muted">The first analysis hasn't run yet.</div>`;return}
-  const li=a=>a&&a.length?`<ul class="rules">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-  $('#view').innerHTML=`<div class="head"><div><h1>Insights</h1><p>Patterns across your quizzes, applications and resumes, refreshed twice a week. Last run ${esc(I.updated||'')}.</p></div></div>
-  ${I.headline?`<section class="card" style="margin-bottom:16px"><div class="card-b"><b>${esc(I.headline)}</b></div></section>`:''}
-  <div class="grid g2">${I.sections.map(x=>`<section class="card"><div class="card-h"><h2>${esc(x.title)}</h2></div><div class="card-b">${li(x.findings)}${x.actions&&x.actions.length?`<p class="small muted" style="margin:12px 0 6px">What changes</p>${li(x.actions)}`:''}</div></section>`).join('')}</div>`;
-}
-async function viewResumes(){
-  const {resumes,notes}=await api('/api/resumes');
-  const fmt=d=>d?D(d.slice(0,10)).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'never';
-  resumes.sort((a,b)=>b.uses-a.uses||a.path.localeCompare(b.path));
-  $('#view').innerHTML=`<div class="head"><div><h1>Resumes</h1><p>Every resume variant the job search can send, and how often each one has gone out.</p></div></div>
-  <div class="grid g2">${resumes.map(r=>{const n=notes[r.path]||{};const href='/resume?path='+encodeURIComponent(r.path);return `<section class="card"><div class="card-h"><h2>${esc(n.label||r.name)}</h2><a class="btn" href="${href}" target="_blank" rel="noopener">Open</a></div><div class="card-b">
-    <p class="muted" style="margin:0 0 6px">${esc(n.use||'No notes yet.')}</p>
-    <p class="small muted" style="margin:0 0 12px"><span class="mono">${esc(r.path)}</span> · sent ${r.uses} time${r.uses===1?'':'s'} · last ${fmt(r.last_used)} · updated ${fmt(r.modified)}</p>
-    <iframe class="pdfprev" src="${href}#toolbar=0&view=FitH" title="${esc(n.label||r.name)} preview" loading="lazy"></iframe></div></section>`}).join('')||'<p class="muted">No resumes found.</p>'}</div>`;
-}
-async function viewApplications(){await loadApps();renderApps()}
-function periodData(){
-  const dated=S.apps.filter(a=>isSent(a)&&isDate(a.applied_at)),b=[];
-  if(S.period==='daily')for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=localDate(d);b.push([D(k).toLocaleDateString(undefined,{weekday:'narrow'}),dated.filter(a=>a.applied_at===k).length,D(k).toLocaleDateString(undefined,{month:'short',day:'numeric'})])}
-  if(S.period==='weekly'){const w0=weekStart(localDate());for(let i=11;i>=0;i--){const s=D(w0);s.setDate(s.getDate()-7*i);const e=new Date(s);e.setDate(e.getDate()+7);const ks=localDate(s),ke=localDate(e);b.push([s.toLocaleDateString(undefined,{month:'numeric',day:'numeric'}),dated.filter(a=>a.applied_at>=ks&&a.applied_at<ke).length,'Week of '+s.toLocaleDateString(undefined,{month:'short',day:'numeric'})])}}
-  if(S.period==='monthly')[...new Set(dated.map(a=>a.applied_at.slice(0,7)))].sort().forEach(m=>b.push([D(m+'-15').toLocaleDateString(undefined,{month:'short'}),dated.filter(a=>a.applied_at.startsWith(m)).length,D(m+'-15').toLocaleDateString(undefined,{month:'long',year:'numeric'})]));
-  return b;
-}
-function renderApps(){
-  const apps=S.apps,sent=apps.filter(isSent);
-  const replies=sent.filter(a=>ACTIVE.includes(a.status)||a.status==='rejected').length,ints=sent.filter(a=>['interview','screening','assessment'].includes(a.status)).length;
-  const seg=`<div class="seg" role="group" aria-label="Period">${['daily','weekly','monthly','totals'].map(p=>`<button data-period="${p}" aria-pressed="${S.period===p}">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}</div>`;
-  let chart;
-  if(S.period==='totals'){
-    const byPlat={};sent.forEach(a=>{const g=(a.platform||'Unknown').replace(/^greenhouse$/i,'Greenhouse').replace(/^ashby$/i,'Ashby');const o=byPlat[g]??={n:0,r:0,i:0};o.n++;if(ACTIVE.includes(a.status)||a.status==='rejected')o.r++;if(['interview','screening','assessment'].includes(a.status))o.i++});
-    const st={};apps.forEach(a=>st[a.status||'blank']=(st[a.status||'blank']||0)+1);const mx=Math.max(...Object.values(st));
-    chart=`<div class="grid g2"><div><h2 style="font-size:15px;margin:0 0 8px">By status</h2>${Object.entries(st).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<div class="hbar"><span>${esc(stageLabel(s))}</span><div class="progress"><i style="width:${Math.round(100*n/mx)}%"></i></div><span class="num small">${n}</span></div>`).join('')}</div>
-      <div><h2 style="font-size:15px;margin:0 0 8px">By platform</h2><div class="scroll"><table><thead><tr><th>Platform</th><th class="num">Sent</th><th class="num">Replies</th><th class="num">Interviews</th></tr></thead><tbody>${Object.entries(byPlat).sort((a,b)=>b[1].n-a[1].n).slice(0,10).map(([g,v])=>`<tr><td>${esc(g)}</td><td class="num">${v.n}</td><td class="num">${v.r} <span class="faint">${Math.round(100*v.r/v.n)}%</span></td><td class="num">${v.i}</td></tr>`).join('')}</tbody></table></div></div></div>`;
-  }else{
-    const b=periodData(),mx=Math.max(1,...b.map(x=>x[1])),tot=b.reduce((s,x)=>s+x[1],0);
-    chart=`<div class="small muted">${tot} sent · about ${Math.round(tot/Math.max(1,b.length))} per ${S.period==='daily'?'day':S.period==='weekly'?'week':'month'}</div><div class="chart">${b.map(x=>`<div title="${esc(x[2])}: ${x[1]}"><span>${x[1]||''}</span><i class="${x[1]?'':'zero'}" style="height:${Math.round(100*x[1]/mx)}%"></i><em>${esc(x[0])}</em></div>`).join('')}</div>`;
-  }
-  const statuses=[...new Set(apps.map(a=>a.status).filter(Boolean))].sort(),ql=S.q.toLowerCase();
-  const rows=apps.filter(a=>(!S.status||a.status===S.status)&&(!ql||(a.company+' '+a.role+' '+a.notes).toLowerCase().includes(ql))).sort((a,b)=>(isDate(b.applied_at)?b.applied_at:'').localeCompare(isDate(a.applied_at)?a.applied_at:''));
-  const shown=rows.slice(0,200);
-  $('#view').innerHTML=`<div class="head"><div><h1>Applications</h1><p>From applications.csv in your job-search folder.</p></div>${seg}</div>
-  <div class="grid g4" style="margin-bottom:16px">
-    <div class="card card-b stat"><b>${sent.length}</b><span>Sent</span></div>
-    <div class="card card-b stat"><b>${replies}</b><span>Got a reply · ${sent.length?Math.round(100*replies/sent.length):0}%</span></div>
-    <div class="card card-b stat"><b>${ints}</b><span>Interviews and screens</span></div>
-    <div class="card card-b stat"><b>${apps.filter(a=>a.status==='skipped').length}</b><span>Skipped</span></div>
-  </div>
-  <section class="card card-b" style="margin-bottom:16px">${chart}</section>
-  <section class="card card-b"><div class="filters"><input type="search" id="q" placeholder="Search company, role or notes" value="${esc(S.q)}"><select id="status"><option value="">All statuses</option>${statuses.map(s=>`<option value="${esc(s)}" ${s===S.status?'selected':''}>${esc(stageLabel(s))}</option>`).join('')}</select></div>
-    <div class="scroll"><table><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Status</th><th class="hide-sm">Platform</th><th class="hide-sm">Pay</th></tr></thead><tbody>
-    ${shown.map(a=>`<tr><td class="small muted" style="white-space:nowrap">${esc(isDate(a.applied_at)?D(a.applied_at).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'—')}</td><td style="font-weight:600">${esc(a.company)}</td><td>${a.jd_link?`<a href="${esc(a.jd_link)}" target="_blank" rel="noopener">${esc(a.role)}</a>`:esc(a.role)}</td><td><span class="badge ${ACTIVE.includes(a.status)?'accent':a.status==='rejected'?'bad':''}">${esc(stageLabel(a.status))}</span></td><td class="hide-sm small muted">${esc(a.platform)}</td><td class="hide-sm small muted">${esc(a.salary)}</td></tr>`).join('')}
-    </tbody></table></div><p class="small muted" style="margin:12px 0 0">${rows.length>200?`Showing 200 of ${rows.length}. Search to narrow it down.`:`${rows.length} rows`}</p></section>`;
-  $('#q').oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;renderApps();const el=$('#q');el.focus();el.setSelectionRange(pos,pos)};
-  $('#status').onchange=e=>{S.status=e.target.value;renderApps()};
-}
-
-/* Controls */
-const LANES={linkedin_easy_apply:'LinkedIn Easy Apply',local_hybrid:'Local hybrid or onsite roles',small_company_ats:'Small companies on Ashby, Greenhouse, Lever',agency_w2:'Agencies (W2 or contract)',big_brands:'Big-brand scaleups',company_boards:'Direct company job boards (Ashby, Greenhouse, Lever)',other_sources:'Everything else (aggregators, search, new sources)'};
-async function viewControls(msg){await loadControls();if(!S.rules)S.rules=await fetch('rules.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({sections:[]}));renderControls(msg)}
-function renderControls(msg){
-  const c=S.controls;
-  const tags=(id,arr,ph='Company name')=>`<div class="tags">${arr.map((x,i)=>`<span class="tagx">${esc(x)}<button type="button" data-rm="${id}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></span>`).join('')||'<span class="small muted">None yet</span>'}</div><div class="inline"><input id="add-${id}" placeholder="${ph}"><button class="btn" type="button" data-add="${id}">Add</button></div>`;
-  const R=S.rules||{sections:[]};
-  const sec=x=>`<section class="card"><div class="card-h"><h2>${esc(x.title)}</h2></div><div class="card-b"><ul class="rules">${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></section>`;
-  $('#view').innerHTML=`<div class="head"><div><h1>How Claude works</h1><p>The rules every job-search run follows and the tools it uses. Right now: <b>${esc(c.mode)}</b>, at least ${c.daily_target} applications a weekday.</p></div></div>
-  <form id="cf">
-  <div class="grid g2">${R.sections.map(sec).join('')}
-    <section class="card"><div class="card-h"><h2>Never apply to</h2><span class="small muted">${c.blocked_companies.length}</span></div><div class="card-b">${tags('blocked_companies',c.blocked_companies)}</div></section>
-    <section class="card"><div class="card-h"><h2>Skip roles that need</h2><span class="small muted">${(c.blocked_tech||[]).length}</span></div><div class="card-b">${tags('blocked_tech',c.blocked_tech||[],'Tech or role type')}</div></section>
-    <section class="card"><div class="card-h"><h2>Go after first</h2></div><div class="card-b"><p class="small muted" style="margin:0 0 8px">Worth applying to even through Workday-type portals.</p>${tags('priority_companies',c.priority_companies)}</div></section>
-    <section class="card"><div class="card-h"><h2>Notes for Claude</h2></div><div class="card-b"><textarea id="notes" name="notes_for_claude" rows="6" placeholder="Anything the job search should do differently, e.g. focus on edtech this week.">${esc(c.notes_for_claude)}</textarea></div></section>
-  </div>
-  <details class="fold" style="margin-top:8px"><summary>Pace and sources</summary><div class="grid g2">
-    <section class="card"><div class="card-h"><h2>Pace</h2></div><div class="card-b">
-      <div class="field"><span class="lab">Mode</span><div class="seg" role="radiogroup">${['full throttle','normal','pause'].map(m=>`<button type="button" data-mode="${m}" aria-pressed="${c.mode===m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><div class="hint">Pause stops all new applications until you switch it back.</div></div>
-      <div class="field"><label for="target">Minimum applications per weekday</label><input id="target" name="daily_target" type="number" min="0" max="200" value="${c.daily_target}" style="width:110px"><div class="hint">A floor, not a cap. Claude applies to everything you have a realistic shot at.</div></div>
-    </div></section>
-    <section class="card"><div class="card-h"><h2>Sources</h2></div><div class="card-b"><div class="hint" style="margin:0 0 8px">All on means search everywhere. Turning one off only stops that source.</div>${Object.entries(LANES).map(([k,v])=>`<label class="check"><input type="checkbox" name="lane" value="${k}" ${c.lanes[k]?'checked':''}>${v}</label>`).join('')}</div></section>
-  </div></details>
-  <div class="savebar"><button class="btn primary">Save changes</button>${msg?`<span class="toast">${esc(msg)}</span>`:''}<span class="small muted">Last saved ${c.updated_at?new Date(c.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'never'}</span></div></form>`;
-  $('#cf').onsubmit=e=>{e.preventDefault();saveControls()};
-}
-function collect(){
-  const f=$('#cf');if(!f)return;
-  S.controls.daily_target=+f.daily_target.value;
-  S.controls.lanes=Object.fromEntries(Object.keys(LANES).map(k=>[k,f.querySelector(`[name=lane][value=${k}]`).checked]));
-  S.controls.notes_for_claude=f.notes_for_claude.value;
-}
-async function saveControls(){collect();try{S.controls=(await api('/api/controls',S.controls)).controls;renderSideFoot();renderControls('Saved')}catch(e){renderControls('Save failed. Is the server running?')}}
-
-/* routing */
-const VIEWS={today:viewToday,quizzes:viewQuizzes,practice:viewPractice,applications:viewApplications,resumes:viewResumes,insights:viewInsights,controls:viewControls};
-async function route(){
-  const tab=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'today';
-  document.querySelectorAll('.navlink').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false'));
-  try{if(!S.controls)loadControls().catch(()=>{});await VIEWS[tab]();window.scrollTo(0,0)}
-  catch(e){console.error(e);$('#view').innerHTML=`<div class="card card-b"><b>Couldn’t reach the server.</b><p class="muted">Is the job hub server running?</p></div>`}
-}
-document.addEventListener('click',e=>{
-  if(e.target.id==='clear-alert'){api('/api/safety/clear',{}).then(()=>route());return}
-  const a=e.target.closest('a[data-track],a[data-goto]');
-  if(a){if(a.dataset.track){S.date=null;S.qi=null}if(a.dataset.goto){S.kind=a.dataset.kind;store.set('hubKind',S.kind);S.cur[S.kind]=a.dataset.goto}if(location.hash===a.getAttribute('href'))route();return}
-  const t=e.target.closest('button');if(!t)return;
-  const d=t.dataset;
-  if(d.q!=null){S.qi=+d.q;renderQuiz()}
-  else if(d.o!=null)pick(+d.o);
-  else if(t.id==='prev'){S.qi--;renderQuiz()}
-  else if(t.id==='next'){S.qi++;renderQuiz()}
-  else if(t.id==='older'){S.date=S.dates.filter(x=>x!=='bank')[S.dates.indexOf(S.date)+1];S.qi=null;viewQuizzes()}
-  else if(t.id==='newer'){S.date=S.dates[S.dates.indexOf(S.date)-1];S.qi=null;viewQuizzes()}
-  else if(t.id==='nextday'){S.date=t.dataset.day;S.qi=null;viewQuizzes();window.scrollTo(0,0)}
-  else if(t.id==='gobank'){S.date='bank';S.qi=null;viewQuizzes()}
-  else if(t.id==='askmore'){Promise.all(TRACKS.map(([tk])=>api('/api/more',{track:tk}))).then(()=>{$('#moremsg').textContent='Requested. A fresh batch lands at the next run, or right away if you ask in the thread.'})}
-  else if(d.lesson){const el=$('#lesson-'+d.lesson);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
-  else if(d.setkind){S.kind=d.setkind;store.set('hubKind',S.kind);renderPractice()}
-  else if(d.p){S.cur[S.kind]=d.p;renderPractice()}
-  else if(t.id==='submit')submitAnswer();
-  else if(d.period){S.period=d.period;renderApps()}
-  else if(d.delev){api('/api/events',{delete:d.delev}).then(()=>viewToday())}
-  else if(d.mode){collect();S.controls.mode=d.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===d.mode))}
-  else if(d.add){collect();const v=$('#add-'+d.add).value.trim();if(v){S.controls[d.add].push(v);saveControls()}}
-  else if(d.rm){collect();S.controls[d.rm].splice(+d.i,1);saveControls()}
-});
-document.addEventListener('keydown',e=>{
-  if(location.hash!=='#quizzes'||e.target.closest('input,textarea,select'))return;
-  const i=L.indexOf(e.key.toUpperCase());
-  if(i>=0)pick(i);else if(e.key==='ArrowRight')$('#next')?.click();else if(e.key==='ArrowLeft')$('#prev')?.click();
-});
-addEventListener('hashchange',route);
-route();
-}
-</script>
-</body>
+  </body>
 </html>

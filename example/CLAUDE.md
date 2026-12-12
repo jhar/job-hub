@@ -35,5 +35,5 @@ to me. Follow this contract whenever you work here.
 - `resumes.json`: `{"resumes/<file>.pdf": {label, use}}` for each resume PDF.
 
 ## Files the hub writes (read them, don't edit them)
-- `.hub/hub.db` (quiz answers), `practice/responses.json`, `quiz/requests.json`, `backups/hub/`.
+- `.hub/hub.db` (quiz answers), `quiz/requests.json`, `backups/hub/`.
 - The hub also writes `controls.json` and `events.json` when I edit them in the UI. Re-read before you change them.

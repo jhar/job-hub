@@ -6,7 +6,6 @@ node_modules/
 backups/
 *.db
 *.db-*
-practice/responses.json
 quiz/requests.json
 # never commit real resumes
 *.pdf

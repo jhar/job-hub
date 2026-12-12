@@ -1,6 +1,4 @@
-.git
-.env
-example
-docs
-tools
-*.md
+*
+!package.json
+!src/
+!public/

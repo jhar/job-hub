@@ -1,0 +1,21 @@
+{
+  "name": "job-hub",
+  "version": "1.0.0",
+  "description": "A local dashboard for a job search run with Claude: daily quizzes, application stats and controls, read from plain files.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  }
+}
