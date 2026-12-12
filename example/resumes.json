@@ -1,0 +1,3 @@
+{
+ "resumes/resume-fullstack.pdf": { "label": "Full-stack (default)", "use": "Example entry. Put your PDFs in resumes/ and describe when Claude should use each one." }
+}

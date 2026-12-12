@@ -1,0 +1,8 @@
+{
+ "updated": "example",
+ "sections": [
+  { "title": "Where jobs come from", "items": ["Edit this file (rules.json in your data folder) to explain your own rules. Claude can keep it up to date for you.", "Example: LinkedIn Jobs, past 24 hours, remote US. Easy Apply first.", "Example: company job boards on Ashby, Greenhouse and Lever."] },
+  { "title": "What Claude never does", "items": ["Example: never applies to companies on the Never apply to list.", "Example: never answers optional demographic questions.", "Example: never writes applications.csv except through tools/safe_csv.py."] },
+  { "title": "Records", "items": ["applications.csv: one row per application.", "events.json: upcoming calls and interviews.", "controls.json: what you set on this page."] }
+ ]
+}

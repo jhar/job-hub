@@ -1,0 +1,142 @@
+[
+ {
+  "date": "2026-12-10",
+  "title": "Warm-up",
+  "questions": [
+   {
+    "area": "JavaScript",
+    "prompt": "What does this log?",
+    "code": "console.log(typeof null);",
+    "options": [
+     "\"null\"",
+     "\"object\"",
+     "\"undefined\"",
+     "It throws"
+    ],
+    "answer": 1,
+    "trap": 0,
+    "why": "typeof null is \"object\", a long-standing quirk kept for backwards compatibility.",
+    "option_notes": [
+     "Wrong, and the trap. There is no \"null\" result from typeof.",
+     "Correct. A historical bug in the first JS engine that the spec kept.",
+     "Wrong. That is typeof undefined.",
+     "Wrong. typeof never throws on a value."
+    ],
+    "learn": [
+     {
+      "title": "MDN: typeof",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof"
+     }
+    ]
+   },
+   {
+    "area": "Node",
+    "prompt": "What order do these log?",
+    "code": "setTimeout(() => console.log('A'), 0);\nPromise.resolve().then(() => console.log('B'));\nconsole.log('C');",
+    "options": [
+     "A, B, C",
+     "C, A, B",
+     "C, B, A",
+     "B, C, A"
+    ],
+    "answer": 2,
+    "trap": 1,
+    "why": "Synchronous code runs first (C), then microtasks (B), then timers (A).",
+    "option_notes": [
+     "Wrong. Nothing async runs before the synchronous log.",
+     "Wrong, and the trap. Promise callbacks are microtasks and run before timers.",
+     "Correct. Sync, then the microtask queue, then the timers phase.",
+     "Wrong. The .then callback can't run before the current script finishes."
+    ],
+    "learn": [
+     {
+      "title": "MDN: Using microtasks",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+     }
+    ]
+   },
+   {
+    "area": "SQL",
+    "prompt": "Which clause filters rows AFTER aggregation?",
+    "options": [
+     "WHERE",
+     "HAVING",
+     "GROUP BY",
+     "ORDER BY"
+    ],
+    "answer": 1,
+    "trap": 0,
+    "why": "WHERE filters rows before grouping; HAVING filters groups after aggregates are computed.",
+    "option_notes": [
+     "Wrong, and the trap. WHERE runs before GROUP BY, so it can't see aggregates.",
+     "Correct. HAVING filters on aggregate results like COUNT(*) > 5.",
+     "Wrong. GROUP BY forms the groups; it doesn't filter.",
+     "Wrong. ORDER BY only sorts."
+    ],
+    "learn": [
+     {
+      "title": "PostgreSQL: GROUP BY and HAVING",
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Frontend and cloud",
+  "lesson": "Optional short lesson text shown above the day's questions.",
+  "questions": [
+   {
+    "area": "React",
+    "prompt": "Why does React warn when list items have no key?",
+    "options": [
+     "Keys are required for CSS",
+     "Keys let React match items between renders",
+     "Keys make lists render faster on first paint",
+     "Keys are only needed for server rendering"
+    ],
+    "answer": 1,
+    "trap": 2,
+    "why": "Keys give each item a stable identity so React can reorder, insert and remove items without mixing up their state.",
+    "option_notes": [
+     "Wrong. Keys have nothing to do with styling.",
+     "Correct. Without stable keys React matches by index, which breaks state when items move.",
+     "Wrong, and the trap. Keys help updates, not the first render.",
+     "Wrong. Keys matter on the client on every re-render."
+    ],
+    "learn": [
+     {
+      "title": "react.dev: Rendering lists",
+      "url": "https://react.dev/learn/rendering-lists"
+     }
+    ]
+   },
+   {
+    "area": "AWS",
+    "prompt": "Which S3 feature keeps every past version of an object so you can restore it?",
+    "options": [
+     "Lifecycle rules",
+     "Versioning",
+     "Transfer Acceleration",
+     "Requester Pays"
+    ],
+    "answer": 1,
+    "trap": 0,
+    "why": "Versioning stores every version of each object, so overwrites and deletes can be undone.",
+    "option_notes": [
+     "Wrong, and the trap. Lifecycle rules move or expire objects; they don't keep history on their own.",
+     "Correct.",
+     "Wrong. That speeds up long-distance uploads.",
+     "Wrong. That changes who pays for downloads."
+    ],
+    "learn": [
+     {
+      "title": "AWS: S3 Versioning",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+     }
+    ]
+   }
+  ]
+ }
+]

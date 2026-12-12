@@ -1,0 +1,8 @@
+{
+ "updated": "example",
+ "headline": "Example: replies so far come from LinkedIn and agencies, so shift more volume there.",
+ "sections": [
+  { "title": "Applications", "findings": ["Example finding: 1 interview and 1 screen from 7 sent."], "actions": ["Example action: send more to small companies."] },
+  { "title": "Quiz", "findings": ["Example finding: event loop questions are the weak spot."], "actions": ["Example action: add two Node internals questions a day."] }
+ ]
+}

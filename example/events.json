@@ -1,0 +1,4 @@
+[
+ { "id": "ex1", "date": "2026-12-15", "time": "10:00 AM", "title": "Recruiter screen", "company": "Initech", "kind": "screen", "notes": "30 minutes, phone", "added_by": "claude" },
+ { "id": "ex2", "date": "2026-12-17", "time": "2:00 PM", "title": "Hiring manager interview", "company": "Stark Labs", "kind": "interview", "notes": "Video call", "added_by": "claude" }
+]

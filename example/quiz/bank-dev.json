@@ -1,0 +1,28 @@
+[
+ {
+  "area": "JavaScript (extra)",
+  "prompt": "What does this log?",
+  "code": "console.log(typeof null);",
+  "options": [
+   "\"null\"",
+   "\"object\"",
+   "\"undefined\"",
+   "It throws"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "why": "typeof null is \"object\", a long-standing quirk kept for backwards compatibility.",
+  "option_notes": [
+   "Wrong, and the trap. There is no \"null\" result from typeof.",
+   "Correct. A historical bug in the first JS engine that the spec kept.",
+   "Wrong. That is typeof undefined.",
+   "Wrong. typeof never throws on a value."
+  ],
+  "learn": [
+   {
+    "title": "MDN: typeof",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof"
+   }
+  ]
+ }
+]

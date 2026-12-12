@@ -1,0 +1,16 @@
+# Job hub
+#   docker compose up -d --build     # start (restarts by itself after reboots)
+#   open http://localhost:4300
+#   docker compose down              # stop
+# Point JOB_SEARCH_DIR (in .env or your shell) at your own data folder. It defaults to ./example.
+name: job-hub
+services:
+  hub:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Only this computer can reach it. The app has no login, so think twice before
+      # changing this to "4300:4300" (your whole network) and never forward it to the internet.
+      - "127.0.0.1:${HUB_PORT:-4300}:4300"
+    volumes:
+      - ${JOB_SEARCH_DIR:-./example}:/data

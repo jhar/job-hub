@@ -1,0 +1,9 @@
+company,role,applied_at,platform,location,status,jd_link,salary,resume,notes
+Acme Robotics,Senior Frontend Engineer,2026-12-01,LinkedIn,Remote (US),applied,https://example.com/jobs/acme-frontend,$150k-$170k,resume-fullstack.pdf,Easy Apply
+Globex,Full-Stack Engineer,2026-12-02,Ashby,Remote (US),rejected,https://example.com/jobs/globex-fs,,resume-fullstack.pdf,Applied | Rejection email 2026-12-06
+Initech,Platform Engineer,2026-12-03,Greenhouse,"Springfield, hybrid",screening,https://example.com/jobs/initech-platform,$140k-$160k,resume-infra.pdf,Applied | Recruiter emailed to book a screen
+Hooli,Staff Software Engineer,2026-12-04,Lever,Remote (US),applied,https://example.com/jobs/hooli-staff,,resume-fullstack.pdf,
+Vandelay Industries,Web Developer (contract),2026-12-05,Agency,Remote (US),recruiter_outreach,,$85/hr W2,resume-fullstack.pdf,Recruiter reached out by email
+Stark Labs,Senior Software Engineer,2026-12-08,LinkedIn,Remote (US),interview,https://example.com/jobs/stark-sse,$160k-$180k,resume-fullstack.pdf,Applied | Hiring manager call booked
+Wayne Analytics,DevOps Engineer,2026-12-09,LinkedIn,Remote (US),applied,https://example.com/jobs/wayne-devops,,resume-infra.pdf,Easy Apply
+Umbrella Health,Frontend Engineer,2026-12-10,Ashby,Remote (US),skipped,https://example.com/jobs/umbrella-fe,,,Skipped: form asked for a video

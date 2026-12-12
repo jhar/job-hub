@@ -1,0 +1,10 @@
+{
+  "mode": "normal",
+  "daily_target": 10,
+  "lanes": { "linkedin_easy_apply": true, "local_hybrid": true, "small_company_ats": true, "agency_w2": true, "big_brands": true, "company_boards": true, "other_sources": true },
+  "blocked_companies": ["Example Corp You Never Want To Hear From"],
+  "blocked_tech": ["Roles that require a take-home over 4 hours"],
+  "priority_companies": ["Stark Labs"],
+  "notes_for_claude": "Example: focus on remote US roles this week; skip anything that asks for a video.",
+  "updated_at": null
+}

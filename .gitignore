@@ -1,0 +1,12 @@
+.env
+node_modules/
+.DS_Store
+# runtime files the server writes into the data folder
+.hub/
+backups/
+*.db
+*.db-*
+practice/responses.json
+quiz/requests.json
+# never commit real resumes
+*.pdf
